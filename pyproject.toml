@@ -3,10 +3,22 @@ name = "ds-eda-project-template"
 version = "0.1.0"
 requires-python = ">=3.13.17"
 dependencies = [
+    "contextily>=1.7.1",
+    "dotenv>=0.9.9",
+    "fg-data-profiling>=4.20.0",
+    "geopandas>=1.2.1",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
     "missingno>=0.5.2",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "osmnx>=2.2.0",
+    "pathlib>=1.0.1",
+    "pip>=26.2.2",
     "plotly>=6.8.0",
     "psycopg2-binary>=2.9.12",
     "python-dotenv>=1.2.2",
+    "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
     "sqlalchemy>=2.0.50",
 ]
@@ -14,6 +26,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipykernel>=7.2.0",
+    "ipywidgets>=8.1.9",
     "nbformat>=5.10.4",
 ]
 

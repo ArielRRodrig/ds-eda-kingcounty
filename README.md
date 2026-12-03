@@ -1,80 +1,55 @@
-# King County Housing EDA Project Template
+# Waterfront on a Budget: Finding a Home in King County
 
-This is the starter template for the Exploratory Data Analysis (EDA) project. You will work with the King County housing dataset (home sales in and around Seattle, USA), uncover what drives house prices, and turn your findings into insights and recommendations for a client you choose.
+Exploratory data analysis of about 21,600 home sales in King County, Washington (Seattle area), from May 2014 to May 2015. The goal: find the best waterfront homes for a fictional buyer, Larry Sanders, who wants a **waterfront home** that is **affordable**, **isolated** and still **central**.
 
-## Learning Objectives
+## Approach
 
-By the end of this repository, you should be able to:
+- Loaded the data from a PostgreSQL database with SQL and explored it with pandas and fg-data-profiling.
+- Compared waterfront and inland prices, and mapped waterfront prices with GeoPandas and contextily.
+- Engineered a **centrality** feature: the shortest **drive distance** to downtown Seattle or Bellevue, calculated on the OpenStreetMap road network with OSMnx and NetworkX. Straight-line distances are misleading here because of the many lakes and inlets.
+- Used PCA and a correlation matrix to understand how house features relate.
+- Filtered central waterfront homes for above-median isolation and below-median price per square foot.
 
-- Connect to a PostgreSQL database from Python and load query results into a pandas DataFrame.
-- Frame an exploratory data analysis around clear research questions and hypotheses.
-- Clean and wrangle a real-world dataset by handling missing values, outliers, and feature transformations.
-- Explore distributions and the relationships between features and the target variable (price).
-- Translate your analysis into at least three insights and three client-specific recommendations.
-- Present your work to a non-technical audience.
+## Key results
 
-## Learning Path
+- Waterfront homes cost about **3.4× more** than inland homes (median \$1.51M vs. \$450k).
+- There is a clear **trade-off between centrality and price**. Isolation, however, is only weakly related to price.
+- The three best offers cost **\$380k, \$540k and \$960k**, far below the waterfront median.
 
-Work through the files in order. Start with the assignment to understand the goal, follow the workflow as your guide, fetch the data, then run your analysis in the EDA notebook.
+## Repository contents
 
-> [!TIP]
-> The data lives in the **eda** schema of the database and is split across two tables. Before fetching anything in code, connect with DBeaver and explore that schema: inspect both tables, check [**Column Names**](column_names.md) for what each field means, and work out how to join them. Once you have a working `JOIN`, use it as the query in [**03 - Fetching the Data**](03_fetching_the_data_eda.ipynb) to load the combined dataset into pandas.
-
-| File / Folder                                                   | Description                                                                                                              |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [**01 - Assignment**](01_assignment.md)                      | The project brief: the dataset, your tasks, deliverables, and the list of clients to choose from.                        |
-| [**02 - Workflow**](02_workflow.md)                          | A recommended EDA workflow, from understanding and questioning the data through cleaning, relationships, and presenting. |
-| [**03 - Fetching the Data**](03_fetching_the_data_eda.ipynb) | Connect to the PostgreSQL database with psycopg2 and SQLAlchemy, then pull the data into a pandas DataFrame.             |
-| [**04 - EDA**](04_eda.ipynb)                                 | Starter notebook for your exploratory data analysis.                                                                     |
-| [**Column Names**](column_names.md)                          | Data dictionary describing each column in the King County housing dataset.                                               |
-
-### Additional Folders and Files
-
-| File / Folder                           | Description                                                                                    |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [**Data**](data/)                    | Where you save the dataset CSV. The folder is tracked, but its data files are kept out of git. |
-| [**.env.example**](.env.example)     | Template for the database credentials. Copy it to `.env` and fill in your values.            |
-| [**pyproject.toml**](pyproject.toml) | Project configuration and dependencies.                                                        |
-| [**uv.lock**](uv.lock)               | Dependency lock file.                                                                          |
+| File / folder | Description |
+|---|---|
+| [`eda_project_RODRIGUEZ_OK.ipynb`](eda_project_RODRIGUEZ_OK.ipynb) | Full analysis, from data loading to recommendations |
+| [`column_names.md`](column_names.md) | Data dictionary |
+| `images/` | Figures used in the notebook |
+| `data/` | Local data folder (not tracked in git) |
 
 ## Setup
 
-Use [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.5 or newer
-and Python 3.13.17 or a newer 3.13 patch release, as defined in
-[`.python-version`](.python-version).
+Requires [uv](https://docs.astral.sh/uv/).
 
-> [!NOTE]
-> Throughout these steps, text in angle brackets like `<repo-name>` is a **placeholder**. Replace it, including the `< >` brackets, with your own value. For example, `cd <repo-name>` becomes `cd ds-eda-project-template`.
+```bash
+git clone git@github.com:ArielRRodrig/ds-eda-kingcounty.git
+cd ds-eda-kingcounty
+uv sync
+```
 
-### 1. Create the Repository from the Template
+The raw data is not included. To fetch it from the database, copy `.env.example` to `.env` and add your credentials. Alternatively, download the [King County dataset from Kaggle](https://www.kaggle.com/datasets/harlfoxem/housesalesprediction) and save it as `data/King-County_data.csv`. The road network is downloaded from OpenStreetMap on the first run (this takes several minutes) and then cached in `data/`.
 
-Click **Use this template** on GitHub.
+## Data sources
 
-When creating the repository:
+- House sales: King County House Sales dataset
+- Road network: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via OSMnx
+- Basemaps: Esri World Topo Map, via contextily
 
-- Set yourself as the **Owner**
-- Choose a repository name
-- Disable **Include all branches**
-- Click **Create repository**
-
-> [!IMPORTANT]
-> If you are working in pairs or groups, only **one person** should complete this step.
----
-
-### 2. Add Collaborators (Pairs/Groups Only)
-
-If working with teammates:
-
-1. Open the repository on GitHub
-2. Go to **Settings → Collaborators**
-3. Add your teammates as collaborators
-4. Share the repository link with your team
-
-Teammates should accept the invitation before continuing.
 
 ---
 
-### 3. Clone the Repository
+
+### Instructions
+
+### 1. Clone the Repository
 
 Copy the SSH URL from the **Code** button on GitHub, then run:
 
@@ -86,7 +61,7 @@ The copied SSH URL will look like `git@github.com:<your-username>/<repo-name>.gi
 
 ---
 
-### 4. Move into the Project Folder and Install Dependencies
+### 2. Move into the Project Folder and Install Dependencies
 
 This installs all dependencies and creates a virtual environment in `.venv/`.
 
@@ -100,7 +75,7 @@ uv sync
 
 ---
 
-### 5. Set up your Database Credentials
+### 3. Set up your Database Credentials
 
 The data-fetching notebook reads the database connection details from a `.env` file. Copy the template and fill in your own values:
 
@@ -115,7 +90,7 @@ Open `.env` and replace the placeholders with the credentials for the King Count
 
 ---
 
-### 6. Open the Notebooks
+### 4. Open the Notebooks
 
 > [!NOTE]
 > Make sure you open VS Code from the project root so it automatically detects the environment created by uv sync.
